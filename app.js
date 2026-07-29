@@ -1,5 +1,7 @@
 import express from "express";
-import {connectDb} from "./config/mongoDb.js"
+import { connectDb } from "./config/mongoDb.js"
+import soldiersRout from "./routers/benefiteRouter.js";
+
 
 const PORT = process.env.PORT || 3000;
 
@@ -7,7 +9,7 @@ const app = express();
 
 app.use(express.json());
 
-// app.use(errorHandler);
+app.use("/soldiers", soldiersRout);
 
 async function runServer() {
     try {
