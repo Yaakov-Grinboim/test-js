@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { createBenefits } from "../mongoDb/benefitsRepo.js";
+import { createBenefits, getBenefiteById } from "../mongoDb/benefitsRepo.js";
 
 const soldiersRout = Router();
 
@@ -16,7 +16,10 @@ soldiersRout.post("/:soldierId/benefits", async (req, res) => {
 
 soldiersRout.get("/:soldierId/benefite", async (req, res) => {
     try {
+        const { soldierId, benefite } = req.params;
+        const benefiteById = getBenefiteById();
         
+
     } catch (e) {
         res.status(404).json({error: e. message});
         
