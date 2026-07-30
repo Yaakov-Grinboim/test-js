@@ -20,13 +20,9 @@ async function requestIpMiddleware(req, res, next) {
     console.log(`requestIpMiddleware response ${res.statusCode}`);
 }
 
-async function errorHandler(err, req, res, next) {
-    console.error(err.stack);
-    res.status(500).send("Something broke!");
-}
 
 async function middleware() {
-    
+    //TODO - middleware for benefits
 }
 
 
