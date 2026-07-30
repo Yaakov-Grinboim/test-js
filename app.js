@@ -1,5 +1,5 @@
 import express from "express";
-import { connectDb } from "./config/mongoDb.js"
+import { db } from "./config/mongoDb.js"
 import soldiersRout from "./routers/benefiteRouter.js";
 
 
@@ -9,11 +9,10 @@ const app = express();
 
 app.use(express.json());
 
-app.use("/soldiers", soldiersRout);
+app.use("/soldiers/:soldierId/benefits", soldiersRout);
 
 async function runServer() {
     try {
-        await connectDb();
         app.listen(PORT, () => {
             console.log(`server is running in http://localhost:${PORT}`);
         });

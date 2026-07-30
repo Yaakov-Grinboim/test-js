@@ -11,39 +11,39 @@ export async function createBenefits(benefite) {
 export async function updateBenefiteHistory(benefiteId, benefitePeriod) {
     COLLECTION.updateOne(
         { benefiteId: new ObjectId(_id) },
-        { $set: benefitePeriod }
+        { $set: {...benefitePeriod, details: {} }}
     )}
 
-export async function updateBenefiteByType(benefiteId) {
-    
+export async function updateBenefiteByType( benefiteId, details) {
+    if (benefiteType === "giftCard") {
+        COLLECTION.updateOne(
+            { benefiteId: new ObjectId(_id) },
+            { details: details }
+        );
+    if (benefiteType === "diningHall") {
+        COLLECTION.updateOne(
+            { benefiteId: new ObjectId(_id) },
+            { details: details }
+        )
+    }
+    }
 }
-// export async function updateBenefiteHistoryType(benefitePeriod, benefiteId) {
-//     const database = await connectDb();
-//     const resoult = await database
-//         .collection('benefits')
-//         .updateOne(
-//             { _id: new ObjectId(benefiteId) },
-//             { history: { ...benefitePeriod, details: {} } }
-//         );
-// }
 
+export async function getBenefiteById(id) {
+    if (!ObjectId.isValid(id)) {
+        return null;
+    }
+    const sbenefits = COLLECTION.findOne({ _id: new ObjectId(id) });
+    if (!benefite) return null;
 
-// export async function getBenefiteById(id) {
-//     const database = await connectDb();
-//     if (!ObjectId.isValid(id)) {
-//         return null;
-//     }
-//     const sbenefits = await database.collection('benefite').findOne({ _id: new ObjectId(id) });
-//     if (!benefite) return null;
-
-//     return {
-//         id: benefite._id.toString(),
-//         soldierId: benefite.soldierId,
-//         unit: benefite.unit,
-//         currentBenefiteType: benefite.currentBenefiteType,
-//         history: benefite.benefitePeriod || []
-//     };
-// }
+    return {
+        id: benefite._id.toString(),
+        soldierId: benefite.soldierId,
+        unit: benefite.unit,
+        currentBenefiteType: benefite.currentBenefiteType,
+        history: benefite.benefitePeriod || []
+    };
+}
 
 const benefit1 = {
     soldiertId: 500000000,
