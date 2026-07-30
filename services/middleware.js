@@ -25,5 +25,10 @@ async function errorHandler(err, req, res, next) {
     res.status(500).send("Something broke!");
 }
 
+async function middleware() {
+    
+}
+
+
 
 export { timeMiddleware, requestLoggerMiddleware, requestIpMiddleware, errorHandler };
